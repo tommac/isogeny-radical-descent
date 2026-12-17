@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the article published in certXiv at https://certxiv.org/abs/certxiv:2612.00119v1."
+message: "Please cite the article published in certXiv.org at https://certxiv.org/abs/certxiv:2612.00119v1."
 title: "Finite descent for isogenies and étale cohomology over radical extensions"
 type: software
 authors:
@@ -19,4 +19,4 @@ preferred-citation:
   journal: certXiv
   year: 2026
   url: "https://certxiv.org/abs/certxiv:2612.00119v1"
-  notes: "certxiv:2612.00119v1"
+  notes: "Published in certXiv.org, certxiv:2612.00119v1"

@@ -1,6 +1,6 @@
 # Finite descent for isogenies and étale cohomology over radical extensions
 
-**[Published in certXiv](https://certxiv.org/abs/certxiv:2612.00119v1)** · certxiv:2612.00119v1 · 2026-12-17
+**[Published in certXiv.org](https://certxiv.org/abs/certxiv:2612.00119v1)** · certxiv:2612.00119v1 · 2026-12-17
 
 Tom Maciejewski · [Linked PDF](article.pdf) · [LaTeX source](article.tex) · [Original verification snapshot](https://github.com/tommac/isogeny-radical-descent/tree/e0120364481aa7c0df16ebfdb5001ba9abbea593)
 
