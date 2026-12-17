@@ -1,0 +1,1182 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[hmargin=1in,vmargin=.90in,headheight=14pt,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\Kum}{\mathrm{Kum}}
+\newcommand{\et}{\mathrm{\acute et}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\im}{\operatorname{im}}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\emergencystretch=1.8em
+\title[Finite descent over radical extensions]{Finite descent for isogenies and \'etale cohomology over radical extensions}
+\author{Tom Maciejewski}
+\date{}
+\hypersetup{pdfauthor={Tom Maciejewski},pdftitle={Finite descent for isogenies and etale cohomology over radical extensions}}
+\begin{document}
+\AddToHookNext{shipout/foreground}{%
+  \put(306,-71){\makebox[0pt][c]{\href{https://certxiv.org/abs/certxiv:2612.00119v1}{%
+    \normalfont\bfseries\normalsize Published in certXiv\enspace
+    \normalfont\normalsize certxiv:2612.00119v1}}}}
+\begin{abstract}
+Start with a field finitely generated over $\Q$. Take a Galois
+extension of finite exponent, adjoin all radicals, then take a
+further Galois extension of finite exponent. For a fixed smooth
+projective variety over the ground field and fixed exponent bounds,
+one finite extension controls the invariants of every Galois-stable
+subquotient of $H^{2r}_{\et}(\Q/\Z(r))$ throughout these towers.
+In odd degree the invariants are finite for every twist.
+We obtain finite geometric Brauer invariants for K3 surfaces and
+abelian varieties. For a fixed abelian variety, one finite extension
+controls every isogeny kernel on every power, simultaneously at all
+levels. Isogeny classes are finite and the group of rational points
+is free modulo finite torsion. After two radical steps a CM elliptic
+curve can already have infinitely many nonisomorphic isogeny targets.
+The proof separates a comparison of Frobenius and tame inertia
+from an integral descent argument using Fontaine--Laffaille theory.
+\end{abstract}
+\maketitle
+
+
+\section{Results and relation to earlier work}
+
+Fix an algebraic closure of a field $k$ finitely generated over $\Q$. For algebraic
+extensions $F/k$ put
+\[
+ F^\cyc=F(\mu_\infty),\qquad
+ F^\Kum=F\bigl(x:x^m\in F^\times\text{ for some integer }m\ge1\bigr).
+\]
+Thus $F^\Kum$ is the compositum of the splitting fields of all
+binomials $X^m-a$ with $a\in F^\times$. Say a group has exponent
+dividing $b$ if $g^b=1$ for every element $g$.
+
+\begin{theorem}[Finite descent]\label{even}
+Fix positive integers $b,e$, a smooth projective geometrically
+connected variety $X/k$ and $r\ge0$. There is a finite Galois
+extension $k'/k$ with the following property. Let $F/k$ and
+$L/F^\Kum$ be Galois of exponents dividing $b$ and $e$, respectively.
+For every intermediate field $k\subseteq D\subseteq L$ and every
+$G_k$-stable subquotient $M$ of $H^{2r}_{\et}(X_{\bar k},\Q/\Z(r))$,
+\[
+                         M^{G_D}=M^{G_{D\cap k'}}.
+\]
+The same $k'$ works for every tower and every $M$, including
+subquotients killed by arbitrary prime powers.
+\end{theorem}
+
+In particular only finitely many different subgroups of a fixed
+$M$ occur. The groups themselves can be infinite, as the hyperplane
+class on projective space shows. The central twist $r$ is essential
+for descent. In degree zero with twist one the roots of unity
+already preclude it. For $r=1$ one can take $M$ to be the geometric
+Brauer group. The Brauer finiteness application has a shorter
+proof independent of the integral descent step. A product of two
+elliptic curves shows why we allow just one unrestricted radical
+step, even for the Brauer group.
+
+\begin{theorem}\label{main}
+Let $F/k$ and $L/F^\Kum$ be Galois extensions of exponents
+dividing fixed positive integers $b$ and $e$, respectively.
+Both extensions are allowed to be infinite or trivial.
+For any subfield $D\subseteq L$ and any smooth projective
+geometrically connected variety $X/D$, the group
+\[
+                  H^i_{\et}(X_{\bar D},\Q/\Z(j))^{G_D}
+\]
+is finite for every odd $i>0$ and every integer $j$, where
+$G_D=\Gal(\bar D/D)$ and $\bar D$ is the algebraic closure of $D$ inside $\bar k$.
+\end{theorem}
+
+\begin{corollary}\label{mw}
+Let $A/D$ be an abelian variety with $D$ as in Theorem~\ref{main}.
+Then $A(D)$ is a direct sum of a finite group and a free abelian
+group of at most countable rank.
+\end{corollary}
+
+Write $\operatorname{Isog}(B,D)$ for the set of $D$-isomorphism
+classes of abelian varieties $D$-isogenous to $B$.
+
+\begin{theorem}[Isogeny kernels]\label{isog}
+Fix $A/k$ an abelian variety and fix $b,e$ as in
+Theorem~\ref{even}. There is a finite Galois extension $E/k$
+such that, for every tower as in that theorem, every
+$k\subseteq D\subseteq L$ and every $s,n\ge1$, a subgroup of
+$A^s[n](\bar k)$ is defined over $D$ if and only if it is
+defined over $J=D\cap E$. Base change induces a bijection
+\[
+       \operatorname{Isog}(A^s,J)
+           \longrightarrow \operatorname{Isog}(A^s,D).
+\]
+For each $s$ these sets are finite with a common bound independent
+of $F,L,D$. All homomorphisms between the descended targets
+over $D$ are defined over $J$.
+\end{theorem}
+
+Here a subgroup defined over a field is stable as a set under
+its absolute Galois group. The assertion concerns all degrees of
+isogeny. Individual isogenies can be infinite in number.
+
+For example, let $k^{(d)}$ denote the compositum of all extensions
+of $k$ of degree at most $d$. One can take
+\[
+               F=k^{(d)},\qquad L=\big((k^{(d)})^\Kum\big)^{(s)}
+\]
+for arbitrary fixed $d,s$. The normal closures in the two bounded
+degree steps have Galois groups inside products of symmetric groups,
+so $b=d!$ and $e=s!$ suffice. The exponents of the radicals are
+unrestricted.
+
+\subsection*{Which cases are known}
+For number fields, Ribet \cite{Ribet} proved torsion finiteness over $k^\cyc$.
+R\"ossler and Szamuely \cite{RS} extended it to odd cohomology.
+Murotani and Ozeki \cite[Thm.~1.1 and Cor.~1.2]{MO} admitted
+radicals with restrictions at small primes and asked whether
+abelian torsion is finite over $k^\Kum$. Lombardo and Szamuely
+\cite[Thm.~1.1]{LS} answered this affirmatively, including odd
+cohomology. Their theorem supplies the case $F=k$, $L=k^\Kum$
+when $k$ is a number field. We use their local input and digit lemma.
+Tsujimura \cite[Thms.~1.15 and 1.17]{Tsu} treats torsion over
+subfields of $k^\Kum$ and their finite extensions, also for
+finitely generated $k$ of characteristic zero.
+Theorem~1.3 of \cite{MO} gives a Kummer-faithfulness result for
+abelian varieties over subfields of the radical extension of a
+compositum of bounded-degree solvable extensions.
+
+Lombardo and Szamuely \cite[p.~1, after Thm.~1.1]{LS} ask about
+finiteness modulo cycle classes in even degree. Theorem~\ref{even}
+reduces finiteness for the geometric quotient to a finite extension
+of the ground field. This gives unconditional cases in codimension
+one via Skorobogatov and Zarhin \cite{SZ,SZprod}. It leaves the
+problem over finitely generated fields open in general. The reduction for
+solvable Galois groups of finite derived length in
+\cite[Thm.~1.2]{LS} does not directly treat the two arbitrary
+finite-exponent groups above.
+
+Im and Larsen \cite[Thm.~1.1]{IL} prove virtual freeness for fields
+generated by elements of bounded degree over finitely generated
+fields of characteristic zero. Our radical step introduces elements of unbounded degree.
+Steklov \cite[Cor.~2.4]{Ste} proves uniform torsion finiteness under
+a bound on the exponent of the abelianization. The normal closure
+of $L$ over $k$ contains $k^\cyc$, so its Galois group over $k$
+has an abelian quotient of infinite exponent.
+We use the finite-torsion criterion of Moon \cite[Prop.~3]{Moon}
+for the final passage to freeness.
+
+Faltings \cite{Fal} proves isogeny-class finiteness over finitely
+generated fields of characteristic zero. Zarhin
+\cite[Thm.~1.1 and Cor.~4.2]{Zar} proves the integral Tate
+homomorphism theorem over subfields of the extension obtained
+by adjoining all $\ell$-power roots of unity for the same
+coefficient prime $\ell$. Siksek and Visser \cite[Thm.~5]{SV}
+prove isogeny-class finiteness for elliptic curves without
+potential CM over the cyclotomic $\Z_\ell$-extension of $\Q$.
+Theorem~\ref{isog} treats all powers and all torsion levels at
+once, including CM, using the Brauer group of $A^\vee\times A$.
+This controls one isogeny class at a time and gives no
+Shafarevich finiteness assertion for a given set of bad places.
+We make no priority claim.
+
+\subsection*{Strategy}
+The point of the proof is to separate two uniformity issues.
+First, in every simple representation of bounded dimension the image
+of the cyclotomic kernel in our tower has bounded order, even in
+varying characteristic. Second, in geometric cohomology of odd degree
+such a bound is incompatible with Frobenius weights for all large
+residual primes. In even degree the same calculation forces the
+middle weight. We then control extensions between simple factors,
+including those killed by arbitrarily high powers of a prime.
+We do not assume semisimplicity of geometric cohomology.
+
+\section{A bound on the cyclotomic kernel}
+
+All subgroups considered in profinite groups are closed unless
+otherwise indicated. We work over an algebraically closed coefficient
+field, either $\overline{\Q}_p$ or $\overline{\F}_p$, with continuous
+finite-dimensional representations. Here simple means nonzero and
+irreducible. The following elementary form of Burnside's argument is
+useful in both characteristics.
+
+\begin{lemma}\label{size}
+Let $V$ be a simple representation of a group $G$ of dimension
+at most $n$, and let $B\triangleleft G$. If the image of $B$
+has exponent dividing $d$, its order is at most $d^{n^3}$.
+\end{lemma}
+\begin{proof}
+The restriction to $B$ is semisimple. The translates of a minimal
+nonzero $B$-submodule are simple by normality and their sum is $V$.
+On a simple summand of dimension $r$, Burnside's matrix algebra
+theorem gives $r^2$ image matrices forming a basis of the full
+matrix algebra. Pairing an image matrix with these via
+$(X,Y)\mapsto\tr(XY)$ determines it, since this pairing is
+nondegenerate even in positive characteristic. Each trace is a
+sum of $r$ roots of $T^d-1$, so has at most $d^r$ possibilities.
+This gives $d^{r^3}$ on the summand. Multiply over summands and
+use $\sum r^3\le n^3$.
+\end{proof}
+
+Let $K$ be finitely generated over $\Q$ and let $\chi:G_K\to\widehat\Z^\times$
+be the full cyclotomic character. Suppose temporarily that $L/K$
+is Galois, with $F/K$ Galois and exponents as in
+Theorem~\ref{main} over $K$. Write
+\[
+ G=\Gal(L/K),\quad H=\Gal(L/K^\cyc),\quad
+ H_1=\Gal(L/F^\cyc),\quad H_2=\Gal(L/F^\Kum).
+\]
+These subgroups are normal in $G$. The character $\chi$ factors
+through $G$, and $H=\ker\chi$. The quotient $H/H_1$ has exponent
+dividing $b$, and $H_2$ has exponent dividing $e$. The quotient
+$H_1/H_2$ is abelian and, for $s\in\Gal(L/F)$, one has
+\begin{equation}\label{action}
+                   shs^{-1}\equiv h^{\chi(s)}\pmod{H_2}
+                   \qquad(h\in H_1).
+\end{equation}
+Indeed $h$ multiplies each radical by a root of unity and fixes all
+roots of unity. For a radical $x$ the ratio $h(x)/x$ is independent
+of the choice of root of the given binomial. Applying $s$ raises
+the ratio to the indicated power. Profinite powers are taken in
+the closed cyclic subgroup of the element.
+
+\begin{proposition}\label{bound}
+For each $n$ there is a bound $N=N(K,b,e,n)$ for the order of the
+image of $H$ on every simple continuous representation $V$ of $G$
+of dimension at most $n$, independent of the coefficient prime
+and the fields in the tower.
+\end{proposition}
+\begin{proof}
+Denote the representation by $\rho$ and put $B=\rho(H_2)$.
+By Lemma~\ref{size}, $|B|\le e^{n^3}$. Write $a=(e^{n^3})!$.
+Conjugation permutes the elements of $B$, so every $a$th power
+centralizes $B$. Set
+\[
+     C=C_{\rho(H_1)}(B).
+\]
+This group is normal in $\rho(G)$. Its commutators lie in
+$C\cap B=Z(B)$, which is central in $C$ and has exponent dividing
+$e$. Thus $x^e\in Z(C)$ for all $x\in C$. In particular
+$\rho(h)^{ae}\in Z(C)$ for $h\in H_1$.
+Since $Z(C)$ is abelian and normal in $\rho(G)$, its action is
+simultaneously diagonalizable. Indeed a common eigenvector exists
+and its translates span $V$.
+
+For $x=\rho(h)^a$ and $s$ fixing $F$, equation~\eqref{action}
+gives $\rho(s)x\rho(s)^{-1}=x^{\chi(s)}z$ with $z\in B$.
+The factors commute, so
+\begin{equation}\label{central}
+ \rho(s)\rho(h)^{ae}\rho(s)^{-1}=(\rho(h)^{ae})^{\chi(s)}.
+\end{equation}
+We now apply the eigenvalue permutation argument of
+Murotani and Ozeki \cite[Prop.~2.3]{MO} using two sets of primes.
+
+Choose $m\ge1$ with $\ker(\widehat\Z^\times\to(\Z/m)^\times)
+\subseteq\chi(G_K)$, possible since the algebraic constants of $K$ form a number field.
+Put $c=1+m$ and $c'=1+mc$. The tuple $u$ with
+$u_\ell=c$ for $\ell\nmid c$ and $u_\ell=c'$ for $\ell\mid c$
+is a unit everywhere and is $1$ modulo $m$. Take $s$ to be the
+$b$th power of a lift of $u$, so it fixes $F$. Write $h=h_0h_1$
+in its procyclic closure, with factors supported on the primes
+not dividing $c$ and those dividing $c$, respectively. This is
+the product decomposition of a procyclic group into its Sylow
+subgroups. On these factors the powers in \eqref{central} are the
+ordinary integer powers $c^b$ and $(c')^b$, respectively.
+
+For $d$ equal to either power, raising to $d$ permutes the
+eigenvalues of the corresponding $\rho(h_i)^{ae}$. Every such
+eigenvalue therefore has order dividing $d^{n!}-1$.
+Diagonalizability and commutativity of the factors imply that
+$\rho(H)$ has exponent dividing
+\[
+        b a e\big(c^{b n!}-1\big)\big((c')^{b n!}-1\big).
+\]
+Apply Lemma~\ref{size} to $H$.
+\end{proof}
+
+\subsection*{A group-theoretic variant}
+The same proof works for a finite filtration of $H$ by closed
+subgroups normal in $G$ with each factor either of finite exponent
+or abelian with the following action. For some fixed $r,s\ge1$
+and every $g\in G$, conjugation by $g^r$ on the factor is
+powering by $\chi(g)^{rs}$. Indeed start with the trivial subgroup.
+If the lower subgroup has image of order bounded by $B_0$, a
+factor of exponent $d$ gives exponent dividing $d B_0!$ at the
+next step. For an abelian factor apply the centralizer argument
+with the lower image in place of $B$ and $e=B_0!$. The two
+integer powers are now $c^{rs}$ and $(c')^{rs}$. In each case
+Lemma~\ref{size} gives the next order bound. Thus the arithmetic
+argument below applies whenever such a filtration exists for a
+Galois extension containing all roots of unity, for varieties
+defined over its ground field.
+
+\section{A comparison of Frobenius with inertia}
+
+In this section take $K$ to be a number field. Put $X_0=X_{\bar K}$
+for a smooth projective geometrically connected variety $X/K$.
+Fix $i\ge0$. We use arithmetic Frobenius and twist by $i$.
+The twist ensures the tame inertia weights are nonnegative, as
+explained in \cite[proof of Thm.~1.2 and Rem.~5.4]{LS}.
+
+\begin{proposition}\label{geometric}
+Fix $N\ge1$. Consider simple $G_K$-subquotients $V$ of
+$H^i_{\et}(X_0,\overline{\F}_p(i))$ with $|\rho(G_{K^\cyc})|\le N$.
+For odd $i$ there are none for sufficiently large $p$.
+For $i=2r$ there is a single finite extension of $K$ over which
+every such $V(-r)$ is trivial for all sufficiently large $p$.
+\end{proposition}
+\begin{proof}
+We recall the geometric inputs used in \cite[\S\S3,5]{LS}.
+Outside finitely many primes, integral cohomology in degrees
+$i,i+1$ is torsion-free and reduction gives mod-$p$ cohomology.
+There is a fixed finite extension $K'/K$ such that at all places
+away from $p$, inertia over $K'$ acts unipotently on this cohomology,
+by uniform local monodromy \cite[Lemma~3.3(b)]{RS}. Take $p$
+unramified in $K$ and large enough that $X$ has good reduction at
+every place over $p$. By Caruso \cite[Thm.~1.2]{Caruso} the tame
+weights on the dual of untwisted mod-$p$ cohomology lie in $[0,i]$.
+Dualizing back and twisting by $i$ again gives weights in $[0,i]$.
+
+Suppose $V$ occurs as in the statement. Its image $J$ is finite.
+Let $B=\rho(G_{K^\cyc})$ and $a=N!$. Thus $J/B$ is abelian.
+Assume $p>a$. Every element $y$ of $p$-power order in $J$
+centralizes $B$, since it acts on at most $N$ letters. For $g\in J$
+write $gyg^{-1}=zy$ with $z\in B$. The factors commute, so
+$z$ has $p$-power order and is trivial. Hence $y$ is central and
+acts by a scalar by simplicity. In characteristic $p$ this forces
+$y=1$. It follows that the indicated inertia groups of $K'$ away
+from $p$ act trivially on $V$.
+
+\smallskip\noindent\emph{The other cyclotomic components.}
+Write $t=[K':\Q]!$. For each rational prime $\ell\ne p$, choose
+a place of $K'$ over $\ell$. Under $\chi$ its inertia is supported
+at $\ell$, and the image there contains $(\Z_\ell^\times)^t$.
+Indeed inertia over $\Q_\ell$ maps onto $\Z_\ell^\times$ by total
+ramification of the local cyclotomic tower, and passage to the
+chosen completion has index at most $[K':\Q]$ on inertia.
+The image $\chi(\ker\rho)$ is closed by compactness. It contains
+the product of these subgroups, since it contains each one
+separately. Thus for every $\gamma\in G_K$ with $\chi_p(\gamma)=1$,
+one may match $\chi(\gamma)^t$ by an element of $\ker\rho$.
+Consequently
+\begin{equation}\label{match}
+              \rho(\gamma)^t\in B\qquad(\chi_p(\gamma)=1).
+\end{equation}
+
+\smallskip\noindent\emph{Inertia at $p$.}
+Fix a place $v\mid p$ of $K$. Each inertia character on $V$ has
+the form $\theta_s^u$ for a fundamental character of level $s$,
+with $u=\sum_{r=0}^{s-1}u_r p^r$ and $0\le u_r\le i$.
+Here one can take characters after semisimplification on inertia.
+Wild inertia is already trivial by the preceding $p$-element
+argument. The other cyclotomic components are trivial on this
+inertia. Therefore the $a$th power of the character factors through
+$\chi_p$ on inertia. Since the character has order prime to $p$
+and $\chi_p(I_v)=\Z_p^\times$ by unramifiedness, this power factors
+through $\bar\chi_p$.
+
+It follows that $S=1+p+\cdots+p^{s-1}$ divides $a u$, since
+$\theta_s$ has order $(p-1)S$. If $ai<p-1$, then
+$au=kS$ with $0\le k\le ai<p-1$. Comparing base-$p$ digits gives
+$a u_r=k$ for all $r$. Hence all digits equal some $m\in[0,i]$ and
+$\theta_s^u=\bar\chi_p^m$. This is the argument of
+\cite[Lemma~5.3]{LS}.
+
+\smallskip\noindent\emph{A single good Frobenius.}
+Fix a good place $w$ of $K$, of norm $q$, and omit $p$ below $w$.
+Let $\sigma$ be arithmetic Frobenius at $w$ and choose
+$\tau\in I_v$ with $\chi_p(\tau)=\chi_p(\sigma)=q$ in $\Z_p^\times$.
+Put $x=\rho(\sigma)^t$ and $y=\rho(\tau)^t$. By \eqref{match}
+applied to $\sigma\tau^{-1}$ and commutativity modulo $B$,
+$xy^{-1}\in B$. Normality shows $z\mapsto xzy^{-1}$ permutes
+$B$. The $a$th iterate fixes the identity, giving
+\[
+                    \rho(\sigma)^{ta}=\rho(\tau)^{ta}.
+\]
+Thus for \emph{each} inertia exponent $m$ present on $V$, some
+eigenvalue of $\rho(\sigma)$ is a common root modulo $p$ of the
+ambient Frobenius polynomial and $T^{ta}-q^{mta}$.
+Indeed the two powers have identical spectra with multiplicities.
+The ambient polynomial is independent of $p$, with roots of
+complex absolute value $q^{i/2}$ by the Weil conjectures
+\cite{Deligne}. The resultants for $m\ne i/2$ are nonzero and,
+after clearing denominators, exclude these $m$ for large $p$.
+The exceptional set is independent of $v$. This proves the odd case.
+
+If $i=2r$, inertia at every $v\mid p$ acts trivially on $V(-r)$,
+since the inertia action is semisimple of order prime to $p$.
+For any $\sigma\in G_K$ choose $\tau$ at one such $v$ matching its
+$p$-component as before. The same equality of powers holds after
+twisting. The image on $V(-r)$ therefore has exponent dividing
+$ta$. Lemma~\ref{size} bounds its order uniformly, since the
+ambient dimensions are bounded by comparison with Betti cohomology.
+It is unramified outside a fixed finite set by good reduction away
+from $p$ and the preceding inertia calculation at $p$. By the
+Hermite--Minkowski finiteness theorem only finitely many kernel
+fields can occur. Take their compositum.
+\end{proof}
+
+\section{Specialization and the field assertions}
+
+\begin{lemma}\label{special}
+Let $K$ be finitely generated over $\Q$ and $X/K$ smooth,
+projective and geometrically connected. Proposition~\ref{geometric}
+holds over $K$. For any fixed $p$ consider a simple subquotient
+$V$ of $H^i_{\et}(X_{\bar K},\overline{\Q}_p(i))$ with finite
+image of $G_{K^\cyc}$. For odd $i$ no such $V$ exists. For
+$i=2r$ the action on $V(-r)$ has finite image.
+\end{lemma}
+\begin{proof}
+First consider characteristic-zero coefficients over a number
+field. The odd case follows as in \cite[Prop.~5.1]{LS}. We give
+the argument for both parities. In the compact image choose an
+open normal subgroup disjoint from the finite image of the
+cyclotomic kernel except at the identity. Its inverse image
+corresponds to a finite extension $K_1/K$. On $G_{K_1}$ the
+representation factors through $\chi$ and is a sum of characters,
+by normality and simplicity over $G_K$. Restricting to a further
+finite extension makes inertia away from $p$ unipotent by local
+monodromy and hence trivial on these characters. The same product
+of inertia groups as in \eqref{match} shows that, for a fixed
+positive $t$, each character $\psi$ has $\psi^t$ factoring through
+$\chi_p$.
+
+The image of $\ker\chi_p$ under each $\psi$ is therefore finite
+of exponent dividing $t$. Pass to an open subgroup avoiding
+these finite images, so that each $\psi$ itself factors through
+$\chi_p$. At a place above $p$ the representation is Hodge--Tate,
+since it is a geometric subquotient, and the local cyclotomic
+image is open in $\Z_p^\times$. Tate's theorem on cyclotomic
+Hodge--Tate representations \cite[Ch.~III, Appendix, Thm.~2]{Tate},
+as in \cite[Prop.~3.1]{RS}, gives $\psi=\chi_p^m$ for an integer
+$m$ locally on an open subgroup and hence on an open global
+subgroup. Here one may work over a finite coefficient field
+containing the coordinates of the finitely many chosen bases.
+At a good Frobenius the absolute values force $m=i/2$. This
+proves the characteristic-zero assertions over number fields.
+
+For general $K$, spread $X$ out to a smooth projective family with
+geometrically connected fibers over a smooth integral variety $S$
+over its number field of constants $k_0$, with function field $K$,
+taking $S$ geometrically connected. Fix a closed point
+$s\in S$ with residue field $k_s$, a number field. By smooth proper
+base change \cite{SGA}, all the representations in the statement
+factor through $\pi_1(S)$ and pull back along
+$G_{k_s}\to\pi_1(S)$ to the corresponding cohomology of the
+fiber. Choose compatible geometric base points and paths.
+Normality of $S$ gives a surjection $G_K\to\pi_1(S)$.
+The full cyclotomic character factors through this same group,
+since all roots of unity are finite \'etale at each level on $S$.
+Thus the image of $G_{k_s^\cyc}$ in $\pi_1(S)$ lies in that of
+$G_{K^\cyc}$. A generic subquotient restricts at $s$ to a
+representation with the same upper bound. For odd $i$ a simple
+constituent there is already impossible.
+
+For even $i$ the restricted representation is semisimple.
+For large residual $p$ the global image has order prime to $p$
+by the $p$-element argument of Proposition~\ref{geometric}.
+In characteristic zero the image contains an open normal abelian
+subgroup acting diagonally, as above. After restriction, averaging
+an equivariant projection over the remaining finite quotient
+proves semisimplicity. Thus in the residual case a single finite
+extension $E_s/k_s$ kills all the twisted restrictions. At fixed
+$p$ in characteristic zero choose such an extension for the given
+representation.
+
+Write $\Pi=\pi_1(S_{\bar k_0})$. Its image has order bounded by
+$N$ in the residual case, since $\Pi$ lies in the cyclotomic
+kernel. At fixed $p$ its image is finite. The group $\Pi$ is
+topologically finitely generated by comparison with the complex
+topological fundamental group \cite{SGA1}. Consequently the
+intersection $\Pi_0$ of the kernels on $\Pi$ has finite index,
+using the uniform bound for the family in the residual case.
+It is normal in $\pi_1(S)$. The product of $\Pi_0$ and the image
+of $G_{E_s}$ is a closed subgroup of finite index in $\pi_1(S)$.
+Indeed it contains $\Pi_0$ and projects to an open subgroup of
+$G_{k_0}$. Its inverse image in $G_K$ gives the required extension.
+This argument uses specialization of cohomology only. It does not
+assume constancy of the Picard rank.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+First suppose $X$ is defined over a field $K$ finitely generated
+over $\Q$, with the tower based on $K$ and $L/K$ Galois. Since $L$ contains the roots
+of unity it suffices to use $j=i$. By the usual cohomological
+finiteness criterion of \cite{RS}, as used
+in \cite[\S3]{LS}, it suffices to show vanishing of invariants
+over $L$ with $\Q_p$ coefficients for every $p$ and with $\F_p$
+coefficients for all sufficiently large $p$. This reduction also
+follows from the coefficient exact sequences. At a fixed $p$
+an infinite invariant subgroup in $\Q_p/\Z_p$ cohomology would
+give a nonzero Tate module, since this group has finite $p$-rank.
+Indeed elements of arbitrarily high order give arbitrarily long
+division chains starting at order $p$. Each level is finite, so
+there is an infinite compatible chain. The coefficient sequence
+identifies the rationalized Tate module with $\Q_p$ cohomology.
+For large $p$, torsion-freeness of integral cohomology in degree
+$i$ gives divisibility of $\Q_p/\Z_p$ cohomology in degree $i-1$.
+Thus mod-$p$ cohomology in degree $i$ identifies equivariantly
+with the subgroup killed by $p$ in $\Q_p/\Z_p$ cohomology.
+The dimensions at large $p$ are bounded by comparison with Betti
+cohomology.
+
+If invariants are nonzero, extend scalars to the algebraic closure
+of the coefficient field and choose a simple $G_K$-submodule
+inside them. This is possible by normality. The action factors
+through $\Gal(L/K)$. In both cases Proposition~\ref{bound}
+contradicts Lemma~\ref{special}. In fact the argument rules out
+even simple subquotients factoring through this Galois group in
+characteristic zero and in all sufficiently large residual
+characteristics.
+
+For the general case, replacing $D$ by $kD$ only enlarges
+the group of invariants by smooth proper base change under
+$\bar D\subseteq\bar k$ and restriction of Galois actions.
+Thus assume $k\subseteq D$. Descend $X$
+to a finite extension $K/k$ inside $D$. Replace $L$ by the compositum $\widetilde L$ of all
+its conjugates over $k$. Since $F^\Kum/k$ is Galois,
+$\Gal(\widetilde L/F^\Kum)$ embeds in a product of groups of
+exponent dividing $e$. Work over $K$ with lower field $KF$.
+To keep the radical field inside the top field replace
+$\widetilde L$ by $L'=\widetilde L(KF)^\Kum$.
+Then $KF/K$ is Galois of exponent dividing $b$, $L'/K$ is Galois,
+and $L'/(KF)^\Kum$ has exponent dividing $e$ by restriction.
+The already proven assertion over $L'$ bounds the subgroup
+of $G_D$-invariants, with the original twist $j$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{mw}]
+Apply the theorem to the dual abelian variety in degree one with
+twist one, using $H^1_{\et}(A^\vee_{\bar D},\Q/\Z(1))\simeq
+A(\bar D)_{\tor}$. We extend the argument of Moon's number-field
+criterion \cite[Prop.~3]{Moon} to finitely generated bases.
+See also \cite[Prop.~2.2 and its proof]{GHP}.
+Descend the base change of $A$ to $kD$ to a finite extension $K/k$
+and use the normal extension $L'/K$, over which torsion is finite.
+For a finite list of points in $A(L')$ take a finite extension
+$K_2/K$ in $L'$ containing their coordinates.
+If a point belongs modulo torsion to their rational span, some
+positive multiple is $K_2$-rational. Its differences under
+$\Gal(L'/K_2)$ are torsion, so multiplication by the exponent of
+$A(L')_{\tor}$ sends the entire saturation into $A(K_2)$.
+The latter is finitely generated by the Mordell--Weil--N\'eron theorem \cite[Prop.~2.1]{IL}.
+Consequently each such saturation modulo torsion is finitely
+generated and free. Enumerate the countable group and take the
+saturations of successive initial segments. Each is pure in the
+next, so the successive quotients are free of finite rank and
+the sequence splits step by step. Finally
+$A(D)/A(D)_{\tor}$ embeds in this free abelian group.
+\end{proof}
+
+\begin{corollary}\label{uniform}
+Fix $k,b,e$ and $X/k,i,j$ as in Theorem~\ref{main}. A single finite
+group of cohomology classes contains all the invariant groups in the
+theorem as $F,L,D$ vary with these exponent bounds and $k\subseteq D$.
+\end{corollary}
+\begin{proof}
+Take the compositum $F_*$ of all eligible $F$, still of exponent
+dividing $b$ over $k$. For each eligible top field take its compositum
+with $F_*^\Kum$. The compositum of all these extensions is Galois of
+exponent dividing $e$ over $F_*^\Kum$, by restriction to each factor.
+Denote this top field by $L_*$. Both composita are stable under
+$G_k$ because the defining families are stable under conjugation.
+Apply Theorem~\ref{main} once to this tower.
+\end{proof}
+
+\begin{corollary}\label{degree}
+For $A/D$ as in Corollary~\ref{mw} and each $d\ge1$, the set of
+torsion points $P$ with $[D(P):D]\le d$ is finite, and
+$A(D^{(d)})$ is free modulo finite torsion.
+\end{corollary}
+\begin{proof}
+The extension $L^{(d)}/L$ is Galois of exponent dividing $d!$.
+As $L/F^\Kum$ is Galois, $L^{(d)}$ is stable under every
+automorphism fixing $F^\Kum$. Thus the top exponent for
+$L^{(d)}/F^\Kum$ divides $e d!$. Since $D^{(d)}\subseteq L^{(d)}$
+by base change, apply Corollary~\ref{mw}.
+\end{proof}
+
+\subsection*{Why one radical step matters}
+A second unrestricted radical step is impossible in general.
+The first field $k^\Kum$ contains all roots of unity, so Kummer
+theory identifies $(k^\Kum)^\Kum$ with $(k^\Kum)^{\rm ab}$.
+This contains $k^{\rm ab}$. For example, over $k=\Q(i)$ the
+curve $y^2=x^3-x$ has complex multiplication defined over $k$,
+and its torsion fields are abelian by complex multiplication.
+Thus its entire torsion is present after two steps. Compare
+\cite[Rem.~2.12]{MO}.
+
+\section{Even degree and the geometric Brauer group}
+
+Write $C=H^{2r}_{\et}(X_{\bar k},\Q/\Z(r))$ for $X/k$ as in
+Theorem~\ref{even}. We first isolate the finiteness implication.
+It uses only the results on simple representations.
+
+\begin{proposition}\label{transfer}
+Let $M$ be a $G_k$-stable subquotient of $C$. Suppose $M^{G_E}$
+is finite for every finite extension $E/k$. Then $M^{G_{L_*}}$
+is finite for the compositum of Corollary~\ref{uniform}.
+\end{proposition}
+\begin{proof}
+Write $W=M^{G_{L_*}}$, a $G_k$-module by normality. Each primary
+component of $C$ is a sum of a finite group and finitely many
+copies of $\Q_p/\Z_p$, by the coefficient sequence. This property
+passes to subquotients by Pontryagin duality, since the dual is
+finitely generated over $\Z_p$. The rational Tate module
+$V_p W=(\varprojlim_n W[p^n])\otimes_{\Z_p}\Q_p$ is a subquotient
+of $H^{2r}_{\et}(X_{\bar k},\Q_p(r))$. Indeed the rational Tate
+module is exact here, being the linear dual of the rationalized
+Pontryagin dual.
+
+If $V_p W\ne0$, choose an absolutely simple submodule after scalar
+extension. It factors through $\Gal(L_*/k)$. Proposition~\ref{bound}
+and Lemma~\ref{special}, applied after twisting by $r$ to bring
+the twist to $2r$, make its action trivial over a finite extension
+$E/k$. Twisting preserves the cyclotomic-kernel image. Invariants
+commute with scalar extension in finite dimension, since an
+intersection of linear kernels is already a finite intersection.
+Thus $V_p(W^{G_E})\ne0$, contradicting the hypothesis. Each primary
+component of $W$ is therefore finite.
+
+If $W[p]\ne0$ for infinitely many $p$, choose absolutely simple
+submodules of $W[p]\otimes\overline{\F}_p$ for these primes.
+Their types occur in $C[p]$ after extension of scalars. Indeed
+one may lift generators to a common $C[p^n]$, take their stable
+span there and use the filtration by $C[p^j]$, whose successive
+quotients embed in $C[p]$. For large $p$ this last group is the
+mod-$p$ cohomology with twist $r$. Its dimension is bounded, so
+Proposition~\ref{bound} gives one $N$ for all the chosen simple
+modules. Lemma~\ref{special} now gives \emph{one} finite $E/k$
+fixing them all for large $p$. Thus $M^{G_E}[p]\ne0$ for infinitely
+many $p$, again a contradiction.
+\end{proof}
+
+\begin{corollary}\label{brauer}
+Let $D$ be any subfield of any $L$ in Theorem~\ref{main}.
+Suppose $Y/D$ is smooth, projective and geometrically connected
+and is geometrically birational to a finite product of smooth
+projective curves, abelian varieties and K3 surfaces. Then
+\[
+             \operatorname{Br}(Y_{\bar D})^{G_D}
+       \quad\text{and}\quad
+             \operatorname{Br}(Y)/\operatorname{Br}_1(Y)
+\]
+are finite. Here $\operatorname{Br}_1$ denotes the kernel of
+restriction to the geometric Brauer group. For a K3 surface one
+can replace $\operatorname{Br}_1(Y)$ by the image of
+$\operatorname{Br}(D)$.
+\end{corollary}
+\begin{proof}
+First suppose $Y$ is defined over $k$. After a finite extension the
+birational presentation descends. Over every further finite extension
+the geometric Brauer invariants are finite by
+\cite[Thms.~1.1 and 1.2]{SZ} and \cite[Thm.~A and the paragraph
+following it]{SZprod}. For any finite extension of $k$ take its
+compositum with the field of the presentation, obtaining the
+same finiteness by inclusion. The Kummer exact sequences give
+\[
+ 0\longrightarrow\operatorname{Pic}(Y_{\bar k})\otimes\Q/\Z
+ \longrightarrow H^2_{\et}(Y_{\bar k},\Q/\Z(1))
+ \longrightarrow\operatorname{Br}(Y_{\bar k})\longrightarrow0 .
+\]
+Proposition~\ref{transfer} therefore applies to the quotient,
+giving finiteness even over $L_*$. For general $D$ descend the
+variety over $kD$ to a finite extension of $k$ as in the proof of
+Theorem~\ref{main}. Geometric birationality persists over the
+algebraic closure. The geometric Brauer group is unchanged on
+extending algebraically closed fields, by the Kummer sequences,
+proper smooth base change and invariance of the N\'eron--Severi
+group. Restricting to the enlarged field can only add invariants.
+The arithmetic quotient embeds in the geometric invariants.
+For a K3 surface the geometric Picard group is a finite-rank
+free lattice with finite Galois action. Its first cohomology is
+finite by inflation-restriction, since a profinite group has no
+nonzero continuous homomorphism to a discrete free lattice.
+The last assertion follows from Hochschild--Serre.
+\end{proof}
+
+For clarity, let $P$ denote the image of the geometric Picard term
+above, and $P_D$ the image of $\operatorname{Pic}(Y)\otimes\Q/\Z$
+for a variety over $D$. In the corollary the invariants of
+geometric $H^2(1)$ modulo $P_D$ are finite as well.
+Indeed a finite Galois extension of degree $d$ defines divisors
+representing generators of the geometric N\'eron--Severi group.
+Norms give $dP^{G_D}\subseteq P_D$. The group $P$ is a finite
+sum of copies of $\Q/\Z$, and $P_D$ is divisible, hence a direct
+summand. Thus $P^{G_D}/P_D$ embeds in the finite group
+$(P/P_D)[d]$. This distinguishes taking invariants of a quotient
+from taking a quotient of invariants.
+
+The example after Corollary~\ref{degree} also shows failure of
+Theorem~\ref{even} after two radical steps. Take the same CM
+elliptic curve $E$ over $k=\Q(i)$ and let $Y=E\times E$.
+Over $(k^\Kum)^\Kum$ all the torsion of $E$ and all roots of
+unity are rational. The action on $H^1$ with finite coefficients
+is therefore trivial, and so is the action on $H^2(1)$ by
+K\"unneth. Hence the whole geometric Brauer group is fixed.
+It is infinite, since $b_2(Y)=6$ and the N\'eron--Severi rank
+is at most $h^{1,1}(Y)=4$, by comparison with the complex abelian
+surface and the Kummer sequence. Over every finite extension
+of $k$ the invariant subgroup is finite by \cite{SZ}.
+
+In higher codimension one may use the quotient of $C$ by geometric
+cycle classes with $\Q/\Z$ coefficients, as in
+\cite[Cor.~2.3]{Diaz}. Proposition~\ref{transfer} then requires
+finiteness over finite extensions. No general assertion of that
+finiteness is made here.
+
+\section{Integral descent}
+
+We now prove Theorem~\ref{even}, including when the invariant groups
+are infinite. There are two additional issues. Trivial simple
+factors can have nontrivial extensions, and the field must work for
+all subquotients at once.
+
+\begin{lemma}[Inertia in one weight]\label{fl}
+Let $R/\Q_p$ be a finite unramified extension and let $Z/R$ be
+smooth projective with good reduction. Assume $2r\le p-2$.
+Let $T$ be a stable lattice in a finite sum of copies of
+$H^{2r}_{\et}(Z_{\bar R},\Q_p)^\vee$. Let $U$ be an inertia-stable
+subquotient of $T/p^nT$. If all its simple inertia factors are
+$\F_p(r)$, then inertia acts trivially on $U(-r)$.
+\end{lemma}
+\begin{proof}
+We give the integral argument, as information on the characters
+alone does not exclude wild inertia. Pass to the completion of the
+maximal unramified extension, with ring of integers
+$W=W(\overline{\F}_p)$. Its absolute Galois group identifies with
+inertia by Krasner's lemma. By crystalline comparison
+\cite[Thm.~1.1(i)]{BMS} the untwisted cohomology is crystalline
+with filtration jumps in $[0,2r]$. Use the contravariant
+Fontaine--Laffaille functor with this interval, so that the output
+is in the dual representation. By \cite[Prop.~7.8, \S\S7.12--7.17,
+Thm.~8.4(ii)]{FL} a strongly divisible lattice exists and supplies
+a lattice $T'$ in this dual whose reductions come from filtered
+modules. One such lattice suffices. After a homothety arrange
+$p^c T'\subseteq T\subseteq T'$ for some $c$. Then $T/p^nT$
+is a subquotient of $T'/p^{n+c}T'$.
+
+In the indicated range the torsion functor is exact and fully
+faithful and takes simple objects to simple objects
+\cite[Thms.~3.3 and 6.1, Rem.~6.13(a)]{FL}. Its image is closed
+under subquotients. Indeed a simple subobject of a realization
+is isomorphic to the realization of a composition factor, so
+full faithfulness lifts the inclusion to a surjection of filtered
+modules whose kernel realizes the quotient. Induct on length.
+The rank-one object for
+$\F_p(r)$ has a single jump at $r$, as seen by reducing the
+filtered lattice for $\Q_p(-r)$, whose contravariant realization
+is $\Z_p(r)$. Exactness of the filtration
+steps \cite[Prop.~1.8 and \S1.10]{FL} now shows that the module
+$M$ for $U$ has $\operatorname{Fil}^r M=M$ and
+$\operatorname{Fil}^{r+1}M=0$. Its divided Frobenius $\varphi_r$
+is a bijective Frobenius-semilinear map.
+
+Here is the splitting argument over $W$. On every finite-length
+$W$-module with such a semilinear bijection $\varphi$, the
+map $\varphi-1$ is onto. For modules killed by $p$ this follows
+from Lang's theorem \cite{Lang}, which gives a fixed basis, and
+surjectivity of $x\mapsto x^p-x$ over $\overline{\F}_p$. Filter
+by powers of $p$ for the general case. Choose a fixed basis of
+$M/pM$ adapted to the stable flag
+$\im(M[p^j]\to M/pM)$. Such a basis is obtained successively on
+the flag quotients by lifting fixed vectors using surjectivity on
+the preceding step. Lift each basis vector to a fixed vector of
+$M[p^j]$ at the first step where it occurs, using the same
+surjectivity on the kernel. These lifts generate by Nakayama.
+The resulting surjection from the sum of the corresponding
+$W/p^jW$ is an isomorphism by length, since the flag counts
+exactly the elementary divisors of length at most $j$.
+Thus $M$ splits into standard single-jump cyclic modules.
+Each is a reduction of the rank-one filtered lattice realizing
+$\Z_p(r)$, so the claimed inertia action follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{even}]
+Use the normal tower $L_*/k$ of Corollary~\ref{uniform}. We write
+$F_*,L_*$ for its two fields and keep $C$ as above.
+
+\smallskip\noindent\emph{A common module.}
+For each prime $p$ let $T_p$ be the Pontryagin dual of the
+$p$-primary part of $C$, with values in $\Q_p/\Z_p$ given
+trivial action. This is a finitely generated $\Z_p$-module,
+possibly with torsion. Let $\rho_p$ denote its action. Put
+\[
+ \mathcal A_p=\Z_p[\rho_p(G_k)]\subseteq\operatorname{End}_{\Z_p}(T_p),
+ \qquad
+ B_p=\mathcal A_p/
+ \big\langle\rho_p(u)-1:u\in G_{L_*}\big\rangle ,
+\]
+where the ideal is two-sided. These modules are finite over
+$\Z_p$. Use left multiplication for the $G_k$-action on $B_p$,
+which therefore factors through $\Gal(L_*/k)$.
+The dual of the $p$-primary part of $M^{G_{L_*}}$ is a stable
+subquotient of $T_p$ killed by this ideal. Any subgroup acting
+trivially on $B_p$ acts trivially on this dual, by evaluating at
+the class of $1$. It suffices to find one open subgroup acting
+trivially on every $B_p$.
+
+Evaluation on generators embeds $\mathcal A_p$ equivariantly
+in a finite direct sum of copies of $T_p$. Thus $B_p\otimes\Q_p$
+is a subquotient of copies of the dual of rational cohomology
+with twist $r$ taken before dualizing. Also $B_p/p^nB_p$ is a
+subquotient of copies of $T_p/p^aT_p$ for sufficiently large $a$.
+Indeed the embedded module has its own $p$-adic topology by
+compactness, so intersection with a sufficiently deep ambient
+power of $p$ lies in $p^n\mathcal A_p$. For all large $p$, $T_p$
+is a lattice in the dual representation, by integral comparison
+and the coefficient sequence.
+
+\smallskip\noindent\emph{The simple factors.}
+By Proposition~\ref{bound} and Lemma~\ref{special}, for all large
+$p$ one finite extension $E/k$ makes every simple factor of
+$B_p/pB_p$ trivial. Indeed their duals occur in the central twist
+of mod-$p$ cohomology, by the preceding embedding and the filtration
+by powers of $p$. Apply the results to these duals after the further
+twist by $r$, using the fixed bound on their dimensions.
+All factors of $B_p/p^nB_p$ are then trivial over $E$ for every
+$n$, so the image of $G_E$ is a finite $p$-group on each reduction.
+For each remaining fixed prime the same argument with rational
+coefficients gives a finite extension $E/k$, now allowed to depend
+on $p$, over which $B_p\otimes\Q_p$ has unipotent image.
+
+\smallskip\noindent\emph{Removing the cyclotomic kernel.}
+In both cases the indicated action of $G_E$ factors through $\chi$.
+To see this, work on $B_p/p^nB_p$ for large $p\nmid be$ and on
+$B_p\otimes\Q_p$ for a fixed exceptional prime. The subgroup
+fixing $F_*^\Kum$ inside $G_E$ has trivial image, by the exponent
+$e$ and the absence of nonidentity torsion in a characteristic-zero
+unipotent group. For the finite $p$-groups use $p\nmid e$ instead.
+For $h\in G_E$ fixing $F_*^\cyc$ and $g\in G_E$ the action formula
+\eqref{action} gives, writing $R$ for the representation,
+\[
+            R(g)^b R(h) R(g)^{-b}=R(h)^{\chi_p(g)^b}.
+\]
+Only the $p$-component occurs since the cyclic closure on the
+right is pro-$p$ in either case. For large $p$ choose $g$ with
+$\bar\chi_p(g)^b\ne1$, possible since $\chi(G_E)$ is open and
+$E$ is fixed. An automorphism of a nontrivial cyclic $p$-group
+given by this power has order divisible by a prime other than $p$,
+impossible for conjugation by an element of a $p$-group.
+At a fixed prime choose $\chi_p(g)^b\ne1$. Taking the finite
+unipotent logarithm makes $\log R(h)$ an eigenvector of unipotent
+conjugation with this eigenvalue unless it is zero. Thus $R(h)=1$
+in both cases. Finally the remaining cyclotomic kernel has image
+of exponent dividing $b$ and hence also vanishes.
+
+\smallskip\noindent\emph{All powers at large primes.}
+Spread out over $E$ as in Lemma~\ref{special}. Fix a number-field
+fiber with field $J$. On $G_J$ each reduction in question is a
+subquotient of copies of the corresponding dual cohomology lattice
+modulo a power of $p$, with twist $-r$ on the dual. Its action is
+the restriction of the same representation of $\chi(G_E)$, since
+the arithmetic fundamental group carries the cyclotomic character.
+Omit finitely many primes so that $J$ is unramified above $p$,
+the fiber has good reduction there and $2r\le p-2$.
+All composition factors are trivial, so Lemma~\ref{fl}, applied
+after twisting by $r$, kills inertia above $p$. This kills the
+entire $\Z_p^\times$ component.
+
+At every rational prime $\ell\ne p$ outside the fixed set of bad
+reduction primes, inertia at a place above $\ell$ kills
+$(\Z_\ell^\times)^{[J:\Q]!}$ in the sense of \eqref{match}.
+For the fixed bad primes their local unit groups have no
+nontrivial $p$-group quotient once $p$ is larger than all of them.
+More explicitly $\chi(G_E)$ contains the $[J:\Q]!$ powers of
+all these unit groups, by the same inertia index bound, and
+their images are trivial. By closedness the kernel contains
+$(\widehat\Z^\times)^{[J:\Q]!}$. Taking $p>[J:\Q]!$ kills
+the entire $p$-group image. This works simultaneously for every
+$n$, so $G_E$ acts trivially on $B_p$ for all sufficiently large $p$.
+
+\smallskip\noindent\emph{Each exceptional prime.}
+On $B_p\otimes\Q_p$ the unipotent action through $\chi$ factors
+through $\chi_p$ after an open restriction. Indeed restrict to
+a product of open local subgroups in $\chi(G_E)$. The factors
+away from $p$ have open pro-$\ell$ subgroups and have trivial
+image in a compact unipotent $p$-adic group, by torsion-freeness
+and the existence of an open pro-$p$ subgroup. Use density of
+finite subproducts. Take a number-field fiber over this new
+field as before. At a place above $p$ the representation is
+Hodge--Tate and the local cyclotomic image is open. For a
+representation factoring through $\chi_p$ the Sen operator is
+$\log R(g)/\log_p\chi_p(g)$ for a sufficiently small cyclotomic
+generator \cite[\S II.1.2]{Berger}. It is nilpotent by
+unipotence and diagonalizable by the Hodge--Tate property.
+Thus it is zero, and an open cyclotomic subgroup acts trivially.
+The rational action has finite image globally.
+
+The action on $B_p$ itself then has finite image. On a subgroup
+fixing the rationalization, differences from the identity map
+into the finite torsion submodule, and there are only finitely
+many such homomorphisms from a finitely generated $\Z_p$-module.
+Intersecting the resulting open subgroups for the finitely many
+exceptional primes with the one for large primes, and taking the
+normal core, gives a finite Galois extension $k'/k$.
+
+Finally $M^{G_D}\subseteq M^{G_{L_*}}$ is fixed by both $G_{k'}$
+and $G_D$. The closed subgroup they generate has fixed field
+$D\cap k'$. This gives one inclusion of Theorem~\ref{even}, and
+the other follows from $D\cap k'\subseteq D$.
+\end{proof}
+
+\section{Isogenies of all powers}
+
+The following proof uses Corollary~\ref{brauer} and avoids
+the integral comparison in the preceding section. We work
+throughout with the universal Galois extension $L_*/k$ of
+Corollary~\ref{uniform}.
+
+\begin{proposition}\label{tatehom}
+Let $A,B$ be abelian varieties over $k$. For all $k\subseteq D
+\subseteq L_*$ and $n\ge1$, the injection
+\[
+ \operatorname{Hom}_D(A,B)/n
+       \longrightarrow \operatorname{Hom}_{G_D}(A[n],B[n])
+\]
+has cokernel of order bounded independently of $n$ and $D$.
+For every prime $\ell$ the natural map
+\[
+ \operatorname{Hom}_D(A,B)\otimes\Z_\ell
+      \longrightarrow\operatorname{Hom}_{G_D}(T_\ell A,T_\ell B)
+\]
+is an isomorphism.
+\end{proposition}
+\begin{proof}
+Let $H=\operatorname{Hom}_{\bar k}(A,B)$, a free lattice of
+finite rank, and $Y=B^\vee\times A$. The cross term in the
+Kummer and K\"unneth decompositions \cite[\S2.9, (20)]{SZprod}
+gives an exact sequence of geometric Galois modules
+\[
+ 0\longrightarrow H/n\longrightarrow
+ \operatorname{Hom}(A[n],B[n])
+ \longrightarrow\operatorname{Br}(Y_{\bar k})[n]
+\]
+with no surjectivity asserted at the right. Here the geometric
+N\'eron--Severi groups of abelian varieties are torsion-free,
+so the formula applies at every prime power. Combine them by
+the Chinese remainder theorem. On taking invariants, the
+cokernel in the assertion has order at most
+\[
+   |H^1(D,H)|\cdot|\operatorname{Br}(Y_{\bar k})^{G_{L_*}}|.
+\]
+Indeed $(H/n)^{G_D}/(H^{G_D}/n)$ injects into $H^1(D,H)$.
+This cohomology group comes by inflation from a subgroup of the
+fixed finite image of $G_k$ on $H$. Its size is uniformly bounded,
+since each such group has finite first cohomology on a lattice.
+The Brauer factor is finite by Corollary~\ref{brauer}.
+
+Choose one integer annihilating every cokernel. A compatible
+system of equivariant maps on the $\ell^j$-torsion, multiplied by
+this integer, comes from a unique compatible system on the left,
+by injectivity at every level. The integral image is saturated.
+Indeed the injection modulo $\ell$ implies that any element of
+the source whose image is divisible by $\ell$ is itself divisible
+by $\ell$. The target is torsion-free, so the annihilator may
+be cancelled. This proves the second assertion.
+\end{proof}
+
+The following observation explains the role of the span of an
+image. At any fixed level a single subgroup suffices to test
+descent for every power of the variety.
+
+\begin{lemma}\label{span}
+Let $N\subseteq H$ act linearly on a finite free
+$\Z/n$-module $V$ with basis $v_1,\ldots,v_d$. Let $W\subseteq V^d$
+be the additive subgroup generated by the $N$-orbit of
+$(v_1,\ldots,v_d)$. The following conditions are equivalent.
+\begin{enumerate}
+\item $W$ is $H$-stable.
+\item The images of $N$ and $H$ have the same $\Z/n$-linear
+span in $\operatorname{End}(V)$.
+\item Every $N$-stable subgroup of every diagonal power $V^s$
+is $H$-stable.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Evaluation on the basis identifies $W$ with the span of the
+image of $N$. Since $W$ contains the basis tuple, its stability
+implies every operator from $H$ belongs to that span. Conversely
+every $N$-stable subgroup of $V^s$ is preserved by linear combinations
+of its diagonal operators. Taking $s=d$ gives the first condition
+from the third.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{isog}]
+Put $\mathcal O=\operatorname{End}_{L_*}(A)$ and let $T=T_\ell A$.
+Write $R_\ell$ for the $\Z_\ell$-span of the image of $G_{L_*}$
+in $\operatorname{End}_{\Z_\ell}(T)$ and $C_\ell$ for the
+centralizer of $\mathcal O$ there. The span is a subalgebra.
+We claim
+\[
+       R_\ell\subseteq C_\ell,\qquad
+       [C_\ell:R_\ell]<\infty,\qquad
+       R_\ell=C_\ell\quad\text{for all sufficiently large }\ell .
+\]
+The inclusion follows from equivariance. Over $L_*$ the rational
+Tate module is semisimple at every prime and $A[\ell]$ is
+semisimple for all sufficiently large $\ell$, by normality and
+\cite[Thms.~4.3 and 4.4]{Zar}. Proposition~\ref{tatehom} identifies
+the commutant of the Galois image on the rational Tate module with
+$\mathcal O\otimes\Q_\ell$. The double centralizer theorem for
+a semisimple module gives the finite index assertion after
+tensoring with $\Q_\ell$.
+
+For large $\ell$ the cokernel at level $\ell$ vanishes, since it
+is an $\ell$-group of bounded order. Thus the same double
+centralizer argument on $A[\ell]$ gives the image of $R_\ell$
+modulo $\ell$ as the full commutant of $\mathcal O/\ell$.
+The centralizer $C_\ell$ is saturated in the matrix lattice,
+being defined by linear equations. Hence $C_\ell/\ell C_\ell$
+injects into the residual matrices with image contained in
+that commutant. Nakayama's lemma gives $R_\ell=C_\ell$.
+
+Choose a finite Galois extension inside $L_*$ defining all
+elements of $\mathcal O$, possible since $L_*/k$ is normal and
+$\mathcal O$ is finitely generated. For each exceptional $\ell$
+choose $c_\ell\ge1$ with $\ell^{c_\ell}C_\ell\subseteq R_\ell$.
+Enlarge the chosen field by the finitely many intersections
+\[
+                  L_*\cap k(A[\ell^{c_\ell}])
+\]
+and call the result $E$. For $g\in G_E$, its image on $T$ lies
+in $C_\ell$. At an exceptional prime there is $h\in G_{L_*}$
+with the same action on $A[\ell^{c_\ell}]$, by the intersection
+formula for Galois groups. Their matrices differ by an element
+of $\ell^{c_\ell}C_\ell$, by saturation. Thus the image of every
+$g\in G_E$ belongs to $R_\ell$ at every prime.
+
+Reduce modulo $\ell^j$. Lemma~\ref{span} shows that every
+$G_{L_*}$-stable subgroup of $A^s[\ell^j]$ is stable under
+$G_E$, independently of $s$ and $j$. Decomposing
+into primary parts gives the same assertion for arbitrary $n$.
+A $G_D$-stable subgroup is consequently stable under $G_E$ as
+well as $G_D$, hence under $G_{D\cap E}$. The reverse implication
+is immediate.
+
+Every $D$-isogeny target of $A^s$ is a quotient by a finite
+subgroup, up to $D$-isomorphism. The kernel result gives a model
+over $J=D\cap E$ with the quotient isogeny. Moreover
+$\operatorname{End}_D(A)=\operatorname{End}_J(A)$, since all
+$D$-endomorphisms belong to $\mathcal O$ and are fixed by $G_E$.
+The same holds for powers by taking matrices. Given two representatives of $\operatorname{Isog}(A^s,J)$, compose any $D$-homomorphism between them on the two
+sides with $J$-isogenies from and to $A^s$. The composite is
+defined over $J$ and the operation is injective on geometric
+homomorphisms by surjectivity of the first isogeny and finiteness
+of the kernel of the last one. Galois descent gives the original
+homomorphism over $J$. In particular isomorphisms descend.
+Faltings's finiteness theorem \cite{Fal}, recalled in
+\cite[\S1]{ZarFin}, applies to $J$, which is finitely generated
+over $\Q$. There are only finitely many possible $J$.
+\end{proof}
+
+\begin{corollary}
+For any subfield $D$ of $L$ as in Theorem~\ref{main} and any
+abelian variety $A/D$, the set $\operatorname{Isog}(A,D)$ is finite.
+In particular this holds over the full cyclotomic extension
+and over the full radical extension of a number field.
+\end{corollary}
+\begin{proof}
+Descend $A$ to a finitely generated subfield $k_1\subseteq D$.
+Over $kD$ use $K=kk_1$ and the enlarged tower from the proof
+of Theorem~\ref{main}. Theorem~\ref{isog} gives a single finite
+extension $E/K$ defining every kernel defined over $kD$.
+Each kernel defined over $D$ is then defined over
+$J=D\cap E\cap\bar k_1$. Indeed it is a point of the finite
+scheme of subgroups at its level over $k_1$, so its field of
+definition lies in all three fields. The relative algebraic
+closure of $k_1$ in the finitely generated extension $E/k_1$
+is finite. Thus $J$ is finitely generated over $\Q$ and the
+isogeny class over $J$ is finite. Base change covers every target
+over $D$.
+\end{proof}
+
+The two-step CM example also gives infinitely many isogeny targets.
+For $E:y^2=x^3-x$ over $\Q(i)$, use the complex lattice
+$\Z+i\Z$. Over the second radical field all finite subgroups are
+rational. Quotient by the subgroup generated by $1/n$ in this
+uniformization. The target lattice is homothetic to
+$\Z+ni\Z$ and has multiplier ring $\Z+ni\Z$, of discriminant
+$-4n^2$. These targets are pairwise nonisomorphic even over
+$\mathbb C$.
+
+\subsection*{Verification scope}
+The Lean companion checks digit and eigenvalue arguments, power
+matching modulo a finite normal subgroup, the obstruction for
+conjugation in a $p$-group, abstract fixed-point descent and
+stability on diagonal powers as in Lemma~\ref{span}. The
+representation bounds, local and cohomological inputs, integral
+descent, arithmetic of isogenies and main theorems are written
+proofs subject to review.
+
+
+\par\smallskip\noindent The script \texttt{span.py} checks the orbit criterion on all 15
+subgroup inclusions of $\GL_2(\F_2)$ and all 67 subspaces of the
+diagonal square, then on 228 inclusions among the cyclic subgroups
+and full group modulo four.
+The \href{https://github.com/tommac/isogeny-radical-descent/tree/e0120364481aa7c0df16ebfdb5001ba9abbea593}{verification repository}
+contains the replay scripts and Lean sources at commit
+\texttt{e0120364481a}.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{Berger} L. Berger, \href{https://arxiv.org/abs/math/0210184}{\emph{An introduction to the theory of $p$-adic representations}}, arXiv:math/0210184.
+\bibitem{BMS} B. Bhatt, M. Morrow and P. Scholze,
+\href{https://arxiv.org/abs/1602.03148}{\emph{Integral $p$-adic Hodge theory}},
+Publ. Math. IH\'ES \textbf{128} (2018), 219--397.
+\bibitem{Caruso} X. Caruso, \href{https://doi.org/10.1007/s00222-007-0091-9}{\emph{Conjecture de l'inertie mod\'er\'ee de Serre}}, Invent. Math. \textbf{171} (2008), 629--699.
+\bibitem{Deligne} P. Deligne, \href{https://doi.org/10.1007/BF02684373}{\emph{La conjecture de Weil. I}}, Publ. Math. IH\'ES \textbf{43} (1974), 273--307.
+\bibitem{Diaz} H. A. Diaz, \href{https://arxiv.org/abs/1802.08902v3}{\emph{Galois descent for higher Brauer groups}}, arXiv:1802.08902v3.
+\bibitem{Fal} G. Faltings, \emph{Complements to Mordell}, in
+G. Faltings and G. W\"ustholz (eds.), \textit{Rational Points},
+3rd ed., Aspects of Mathematics E6, Vieweg, 1992, Ch.~VI.
+\bibitem{FL} J.-M. Fontaine and G. Laffaille,
+\href{https://www.numdam.org/item/ASENS_1982_4_15_4_547_0/}{\emph{Construction de repr\'esentations $p$-adiques}},
+Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{15} (1982), 547--608.
+\bibitem{GHP} R. Grizzard, P. Habegger and L. Pottmeyer,
+\href{https://arxiv.org/abs/1408.4915}{\emph{Small points and free abelian groups}}, arXiv:1408.4915.
+\bibitem{IL} B.-H. Im and M. Larsen,
+\href{https://arxiv.org/abs/2510.00750v2}{\emph{Elliptic curves and finitely generated Galois groups}}, arXiv:2510.00750v2. The PDF is titled \textit{Virtual freeness for abelian varieties over boundedly generated fields}.
+\bibitem{Lang} S. Lang, \href{https://doi.org/10.2307/2372673}{\emph{Algebraic groups over finite fields}},
+Amer. J. Math. \textbf{78} (1956), 555--563.
+\bibitem{LS} D. Lombardo and T. Szamuely,
+\href{https://arxiv.org/abs/2512.18759v3}{\emph{Cohomology of varieties over the maximal Kummer extension of a number field}}, arXiv:2512.18759v3.
+\bibitem{Moon} H. Moon, \href{https://doi.org/10.18926/mjou/47192}{\emph{On the structure of the Mordell--Weil groups of the Jacobians of curves defined by $y^n=f(x)$}}, Math. J. Okayama Univ. \textbf{54} (2012), 49--52.
+\bibitem{MO} T. Murotani and Y. Ozeki,
+\href{https://doi.org/10.1093/imrn/rnaf209}{\emph{Some Kummer extensions over maximal cyclotomic fields, a finiteness theorem of Ribet and TKND-AVKF fields}}, Int. Math. Res. Not. (2025), rnaf209.
+\bibitem{Ribet} K. A. Ribet, Torsion points of abelian varieties in cyclotomic extensions, appendix to N. M. Katz and S. Lang, Finiteness theorems in geometric class field theory, Enseign. Math. \textbf{27} (1981), 315--319.
+\bibitem{RS} D. R\"ossler and T. Szamuely, \emph{Cohomology and torsion cycles over the maximal cyclotomic extension}, J. Reine Angew. Math. \textbf{752} (2019), 211--227. \href{https://arxiv.org/abs/1506.01270v2}{arXiv:1506.01270v2}.
+\bibitem{SGA1} A. Grothendieck (ed.), \emph{Rev\^etements \'etales et groupe fondamental}, SGA~1, Lecture Notes in Math. 224, Springer, 1971, Expos\'e~XII.
+\bibitem{SGA} M. Artin, A. Grothendieck and J.-L. Verdier (eds.),
+\emph{Th\'eorie des topos et cohomologie \'etale des sch\'emas},
+SGA~4, tome~3, Lecture Notes in Math. 305, Springer, 1973, Expos\'e~XVI.
+\bibitem{SV} S. Siksek and R. Visser,
+\href{https://doi.org/10.2140/ant.2025.19.113}{\emph{Curves with few bad primes over cyclotomic $\Z_\ell$-extensions}},
+Algebra Number Theory \textbf{19} (2025), 113--141.
+\bibitem{SZ} A. N. Skorobogatov and Yu. G. Zarhin,
+\href{https://doi.org/10.1090/S1056-3911-07-00471-7}{\emph{A finiteness theorem for the Brauer group of abelian varieties and K3 surfaces}},
+J. Algebraic Geom. \textbf{17} (2008), 481--502.
+\bibitem{SZprod} A. N. Skorobogatov and Yu. G. Zarhin,
+\href{https://doi.org/10.4171/JEMS/445}{\emph{The Brauer group and the Brauer--Manin set of products of varieties}},
+\href{https://arxiv.org/abs/1112.3089}{arXiv:1112.3089}.
+\bibitem{Ste} B. Steklov,
+\href{https://arxiv.org/abs/2610.16760v3}{\emph{Galois coinvariants and fundamental groups of arithmetic schemes}}, arXiv:2610.16760v3.
+\bibitem{Tate} J.-P. Serre, \href{https://doi.org/10.1201/9781439863862}{\emph{Abelian $\ell$-adic representations and elliptic curves}}, revised ed., A K Peters, 1998, Ch.~III, Appendix by J. Tate.
+\bibitem{Tsu} S. Tsujimura,
+\href{https://doi.org/10.14989/302083}{\emph{Generalizations of birational anabelian Grothendieck conjecture for curves I}}, RIMS-1997, July 2026.
+\bibitem{ZarFin} Yu. G. Zarhin,
+\href{https://arxiv.org/abs/math/0504523v9}{\emph{Isogeny classes of abelian varieties over function fields}},
+Proc. Lond. Math. Soc. (3) \textbf{96} (2008), 312--334.
+\bibitem{Zar} Yu. G. Zarhin,
+\href{https://arxiv.org/abs/1001.3424v5}{\emph{Endomorphisms of abelian varieties, cyclotomic extensions and Lie algebras}},
+Sb. Math. \textbf{201} (2010), 1801--1810.
+\end{thebibliography}
+\end{document}

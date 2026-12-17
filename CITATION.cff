@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the article published in certXiv at https://certxiv.org/abs/certxiv:2612.00119v1."
+title: "Finite descent for isogenies and étale cohomology over radical extensions"
+type: software
+authors:
+  - family-names: Maciejewski
+    given-names: Tom
+url: "https://certxiv.org/abs/certxiv:2612.00119v1"
+repository-code: "https://github.com/tommac/isogeny-radical-descent"
+version: "1.0.0"
+date-released: "2026-12-17"
+license: CC-BY-4.0
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Maciejewski
+      given-names: Tom
+  title: "Finite descent for isogenies and étale cohomology over radical extensions"
+  journal: certXiv
+  year: 2026
+  url: "https://certxiv.org/abs/certxiv:2612.00119v1"
+  notes: "certxiv:2612.00119v1"
