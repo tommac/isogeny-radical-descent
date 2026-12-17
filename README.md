@@ -1,0 +1,38 @@
+# Finite descent for isogenies and étale cohomology over radical extensions
+
+**Verification materials for [certXiv.org](https://certxiv.org/)** · Tom Maciejewski
+
+This repository supplies reproducible checks for a manuscript prepared for certXiv. Publication is pending.
+
+Adjoining all roots of elements of a field can give an infinite extension. The paper gives conditions under which a single finite extension controls the kernels of isogenies on every power of an abelian variety. A second unrestricted radical step can produce infinitely many nonisomorphic quotients.
+
+## What was verified
+
+The Lean project contains 82 supporting theorems. Its local build, axiom report and kernel replay are recorded in [verified.log](lean/verified.log). The main theorems use additional written arguments. The finite checks below cover selected computations. No journal verification or independent peer review is claimed.
+
+Run with Python 3.9 or later using only the standard library.
+
+~~~sh
+shasum -a 256 -c SHA256SUMS
+python3 -I -B span.py
+~~~
+
+To reproduce the Lean checks, install elan and use the pinned Lean 4.35.0 toolchain and mathlib revision. The initial dependency download needs a network connection.
+
+~~~sh
+cd lean
+lake exe cache get
+./verify.sh
+~~~
+
+## Proof map and checks
+
+| Part | Written argument | Lean coverage |
+| --- | --- | --- |
+| §2 | Bound on the cyclotomic kernel using the trace pairing and two sets of primes | RadicalDigits checks the finite eigenvalue orbits |
+| §§3–4 | Frobenius, tame inertia, specialization, odd-degree finiteness and freeness | RadicalDigits checks bounded digits. EvenDescent checks the common power and centrality arguments |
+| §5 | Finiteness transfers from all finite extensions. Application to geometric Brauer groups | Written proof only |
+| §6 | Prime-power descent via a common module, Fontaine–Laffaille theory and the Sen operator | EvenDescent checks abstract p-group obstructions and fixed-point descent |
+| §7 | Uniform Tate comparison, span of the Galois image, descent of kernels, targets and homomorphisms | IsogenyDescent checks the orbit test, saturation, congruence transfer and stability of additive subgroups in powers of ℓ-primary quotients |
+
+The Python script checks the basis-orbit criterion on 15 subgroup inclusions modulo two and 228 inclusions modulo four. Over the two-element field it also exhausts the 67 subspaces of the diagonal square. The arithmetic centralizer bounds and congruence matching are hypotheses in the Lean transfer result.
